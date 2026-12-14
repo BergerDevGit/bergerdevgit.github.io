@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: the browser tab title and the description search engines show -->
+<title>Berger Game Music</title>
+<meta name="description" content="A.J. Ellenberger (Berger), game developer and composer. Listen to the Project Runefist soundtrack and commission music for your game.">
+<!-- LINK PREVIEWS (Discord, Twitter/X, iMessage, Slack...): if your web address changes
+     (e.g. a custom domain), update the two URLs below to match. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Berger">
+<meta property="og:title" content="Berger | Game Dev &amp; Composer">
+<meta property="og:description" content="Listen to the Project Runefist soundtrack and commission original music for your game.">
+<meta property="og:url" content="https://bergerdev.github.io/">
+<meta property="og:image" content="https://bergerdev.github.io/img/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berger, game dev and composer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4553">
+<link rel="icon" href="img/berger-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a composer's calling card, calm and luminous like the Berger banner
+   IDEA the Berger watercolor banner: layered washes of cyan pooling into deep teal, pale-gold lettering
+   PICTURE A.J.'s own banner full width at the top; watercolor washes carry through the sections
+   COLOUR pale cyan-white ground, dark teal ink and bands, cyan washes, light yellow highlights
+   TYPE Cinzel for the brand and name, Cormorant Garamond headings, Source Serif 4 text
+   LAYOUT banner, then intro (portrait + text), deep-teal theme band, range list, freelance, contact, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f5feff,#071d24);--ink:light-dark(#0f3a46,#e3f9fc);--soft:light-dark(#3e6872,#9fc8d0);--line:light-dark(#c4eaf0,#1c4753);--card:light-dark(rgba(255,255,255,.78),rgba(10,40,50,.78));--teal:#1b6c7f;--deep:#0f4553;--cyan:#8fecf2;--gold:#fff1c1;--gold2:#f2d98a;--wash:url(img/wash-light.jpg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--wash:url(img/wash-night.jpg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wash:url(img/wash-night.jpg)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.wash{background:var(--bg) var(--wash) center/cover no-repeat}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font:600 16px "Source Serif 4",Georgia,serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.wave:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(6px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px "Cinzel",Georgia,serif;color:var(--gold);white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%}
+.nav nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:rgba(255,255,255,.12)}
+.banner{background:#8fecf2}
+.banner img{width:100%;height:clamp(240px,52vw,660px);object-fit:cover;object-position:50% 50%}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <!-- EDIT: name shown in the top bar -->
+    <a class="brand" href="#top"><img src="img/berger-mark.png" alt="">Berger</a>
+    <!-- EDIT: menu links (the part after # must match a section id below) -->
+    <nav aria-label="Sections"><a href="#music">Music</a><a href="#freelance">Freelance</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<!-- BANNER: to change it, replace img/berger-banner.jpg with a new image of the same name -->
+<div class="banner" id="top"><img src="img/berger-banner.jpg" alt="Berger, game dev and composer"></div>
+
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:48% 52% 46% 54%/40% 42% 58% 60%;overflow:hidden;background:linear-gradient(160deg,var(--cyan),var(--teal));box-shadow:0 0 0 8px color-mix(in srgb,var(--cyan) 45%,transparent);display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait span{font:600 64px "Cinzel",Georgia,serif;color:var(--gold)}
+.intro h1{font:600 clamp(40px,5.6vw,68px)/1.05 "Cinzel",Georgia,serif;letter-spacing:0}
+.intro .role{font:600 clamp(22px,2.4vw,28px) "Cormorant Garamond",Georgia,serif;color:var(--teal);margin:8px 0 14px}
+:root[data-theme=dark] .intro .role{color:var(--cyan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .intro .role{color:var(--cyan)}}
+.intro p{max-width:36em;margin:0 0 24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.b-deep{background:var(--deep);color:var(--gold)}
+.b-deep:hover{background:var(--teal)}
+.b-line{border-color:currentColor;color:var(--ink);background:transparent}
+@media(max-width:700px){.intro .wrap{grid-template-columns:minmax(0,1fr)}.portrait{width:min(220px,60vw)}}
+</style>
+<section class="band intro wash">
+  <div class="wrap">
+    <!-- PHOTO: save your photo as img/portrait.jpg and it appears here automatically -->
+    <div class="portrait"><img src="img/portrait.jpg" alt="A.J. Ellenberger" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'AJ'}))"></div>
+    <div>
+      <!-- EDIT: intro -->
+      <h1>A.J. Ellenberger</h1>
+      <div class="role">Game Developer &amp; Composer</div>
+      <p>I compose and produce all the music for my upcoming indie game, <b>Project Runefist</b>. <b>I also take commissions:</b> if your project needs music, let's build something together.</p>
+      <div class="ctas">
+        <button class="btn b-deep" id="heroPlay" type="button" data-track="on-borrowed-time">▶ Play the Demo Reel</button>
+        <a class="btn b-line" href="#contact">Commission a Track</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-size:clamp(36px,4.6vw,54px)}
+.sec-head p{margin:10px 0 0;color:var(--soft);max-width:40em}
+.tracks{display:grid;gap:12px}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.trk.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.trk .meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.trk h3{font-size:26px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--cyan) 40%,transparent);white-space:nowrap}
+.tag.wip{background:var(--gold);color:#5a4a10}
+.note{margin:2px 0 8px;color:var(--soft);font-size:16px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--teal);color:var(--gold);font-size:17px;cursor:pointer;display:grid;place-items:center}
+.play:disabled{background:var(--line);color:var(--soft);cursor:default}
+.cv{position:relative;width:52px;height:52px}
+.cv img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.cv .play{position:absolute;inset:0;background:rgba(10,50,60,.45)}
+.wave{position:relative;height:40px;cursor:pointer;touch-action:none}
+.wave .bars{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
+.wave .bars i{flex:1;background:var(--line);border-radius:2px;min-height:2px}
+.wave .bars.fill{clip-path:inset(0 100% 0 0)}
+.wave .bars.fill i{background:var(--teal)}
+.wave.empty{display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft);font-size:15px;cursor:default}
+.time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;white-space:nowrap;align-self:start;padding-top:6px}
+@media(max-width:600px){.trk{grid-template-columns:auto minmax(0,1fr);padding:12px}.time{display:none}}
+.deepband{background:var(--deep) url(img/wash-deep.jpg) center/cover no-repeat;color:#fff}
+.deepband h2{background:linear-gradient(180deg,#fff 45%,var(--gold) 75%,#f6e3a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deepband .sec-head p,.deepband .note,.deepband .time{color:#cdeef3}
+.deepband .trk{background:rgba(8,40,50,.45);border-color:rgba(143,236,242,.25)}
+.deepband .tag{background:rgba(143,236,242,.18);color:#fff}
+.deepband .wave .bars i{background:rgba(143,236,242,.3)}
+.deepband .wave .bars.fill i{background:var(--gold)}
+.deepband .play{background:var(--gold);color:var(--deep)}
+.deepband .trk.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+</style>
+<section class="band deepband" id="music">
+  <div class="wrap">
+    <!-- EDIT: showcase heading and intro -->
+    <div class="sec-head">
+      <h2>ONE THEME, THREE DIFFERENT WAYS.</h2>
+      <p>Project Runefist's main theme, heard three different ways so you can hear a melody travel across a whole soundtrack.</p>
+    </div>
+    <!-- TRACKS: each <article> is one song. Edit the title, tags and note freely.
+         data-file = the mp3 in the audio folder. data-id = a short name with no spaces.
+         Optional: data-cover="img/....jpg" shows artwork on the play button. -->
+    <div class="tracks">
+      <article class="trk" data-id="on-borrowed-time" data-file="audio/on-borrowed-time.mp3">
+        <div class="meta"><h3>On Borrowed Time</h3></div>
+        <p class="note">The main theme, playing in a final boss encounter with the highest stakes.</p>
+      </article>
+      <article class="trk" data-id="chasing-daydreams" data-file="audio/chasing-daydreams.mp3" data-cover="img/chasing-daydreams.jpg">
+        <div class="meta"><h3>Chasing Daydreams</h3></div>
+        <p class="note">The main theme, snuck in various moments throughout Runefist's Teaser Trailer.</p>
+      </article>
+      <article class="trk" data-id="an-adventure-awaits" data-file="audio/an-adventure-awaits.mp3">
+        <div class="meta"><h3>An Adventure Awaits</h3></div>
+        <p class="note">The main theme, leading the title screen. Each layer of instrumentation is added dynamically as the player progresses through the title screen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="range">
+  <div class="wrap">
+    <!-- EDIT: range heading and intro -->
+    <div class="sec-head">
+      <h2>Dynamic Music</h2>
+      <p>Getting caught in a stealth section, underwater exploration, shopping: a variety of tracks to fill any mood needed. All tracks loop on themselves and dynamically swap between different sets of bars depending on what is happening on-screen.</p>
+    </div>
+    <div class="tracks">
+      <article class="trk" data-id="high-alert" data-file="audio/high-alert.mp3">
+        <div class="meta"><h3>High Alert</h3><span class="tag">Action</span></div>
+        <p class="note">You got caught in a stealth section and need to flee an underwater base. Switches between 'Searching For,' 'Chased,' and 'Reset' sections.</p>
+      </article>
+      <article class="trk" data-id="shop-theme" data-file="audio/shop-theme.mp3">
+        <div class="meta"><h3>Buy Somethin'</h3><span class="tag">Shop Theme</span></div>
+        <p class="note">A bossa nova loop for browsing wares with a salesman who needs his commission a little too badly. First half plays while buying items, second half plays while selling them.</p>
+      </article>
+      <article class="trk" data-id="beneath-the-waves" data-file="audio/beneath-the-waves.mp3">
+        <div class="meta"><h3>Beneath the Waves</h3><span class="tag">Underwater</span></div>
+        <p class="note">Music for exploring a vast network of underwater caverns. Percussion fades in and out as enemies approach or retreat.</p>
+      </article>
+      <!-- When the full Echoes is done: replace audio/echoes-in-the-caverns.mp3 and delete the "Work in progress" tag -->
+      <article class="trk" data-id="echoes-in-the-caverns" data-file="audio/echoes-in-the-caverns.mp3">
+        <div class="meta"><h3>Echoes in the Caverns</h3><span class="tag wip">Work in progress</span><span class="tag">Dungeon</span></div>
+        <p class="note">Piano-led dungeon cave theme. This is the first half and its transition during exploration; the full track with its combat second half is in progress.</p>
+      </article>
+      <!-- COMING SOON: when Trails We Walked is ready, save it as audio/trails-we-walked.mp3,
+           add data-file="audio/trails-we-walked.mp3" to this article, and remove the Coming soon tag -->
+      <article class="trk" data-id="trails-we-walked">
+        <div class="meta"><h3>Trails We Walked</h3><span class="tag">Coming soon</span><span class="tag">Forest</span></div>
+        <p class="note">A light, call-and-release tune for an adventure that's only just begun. Contains both exploration and combat sections.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{margin:0;color:var(--soft)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:16px}
+.price{background:var(--deep) url(img/wash-deep.jpg) center/cover;color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.price .from{color:#cdeef3}
+.price .amt{font:600 clamp(36px,5vw,56px)/1.05 "Cinzel",Georgia,serif;color:var(--gold);margin:6px 0 10px}
+.price p{margin:0;color:#e3f6f9}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.steps .n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:var(--gold);display:grid;place-items:center;font:600 18px "Cinzel",Georgia,serif}
+.steps strong{display:block}
+.steps span{color:var(--soft);font-size:16px}
+.brief{margin-top:16px}
+.brief ul{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}
+@media(max-width:860px){.cols,.rate{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brief ul{columns:1}}
+</style>
+<section class="band wash" id="freelance">
+  <div class="wrap">
+    <!-- EDIT: freelance heading, services, price, process and checklist -->
+    <div class="sec-head">
+      <h2>Music For Your Game</h2>
+      <p>I compose original tracks for indie developers, from a single loop to a set of cues that share a theme.</p>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Level &amp; Area Music</h3><p>Background tracks for towns, dungeons, menus and shops, written to loop without a seam.</p></div>
+      <div class="card"><h3>Themes &amp; Leitmotifs</h3><p>A main theme for your game or a character, plus variations that carry it into other moods and scenes.</p></div>
+      <div class="card"><h3>Action &amp; Tension Cues</h3><p>Combat, chase and alert music with the energy to sit under fast gameplay.</p></div>
+    </div>
+    <div class="rate">
+      <div class="price">
+        <div class="from">Starting at</div>
+        <!-- EDIT: your starting price, e.g. $50 per minute -->
+        <div class="amt">$50 per minute.</div>
+        <p>Pricing depends on length, complexity and how many variations you need. Send me your project details for a quote.</p>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li><b class="n">1</b><div><strong>Tell me about your game</strong><span>Genre, mood, scenes and any reference tracks you love.</span></div></li>
+          <li><b class="n">2</b><div><strong>Sketch</strong><span>I send a short demo so we agree on direction before the full piece.</span></div></li>
+          <li><b class="n">3</b><div><strong>Revise &amp; finish</strong><span>We refine it together, then I deliver the final mix ready to drop into your engine.</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="card brief">
+      <h3>Helpful to include when you reach out:</h3>
+      <ul>
+        <li>Your game's genre and art style</li>
+        <li>Where the music plays (level, menu, boss…)</li>
+        <li>How many tracks, and rough length</li>
+        <li>Whether it needs to loop</li>
+        <li>Two or three reference tracks</li>
+        <li>Your timeline and budget</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.contact h2{font-size:clamp(36px,4.6vw,54px);margin-bottom:10px}
+.contact .soft{color:var(--soft);margin:0 0 20px}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card)}
+.links a:hover{border-color:var(--teal)}
+.links small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px "Source Serif 4",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap}
+.fmsg{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <!-- EDIT: contact heading, text and links -->
+      <h2>Let's Make Your Soundtrack</h2>
+      <p class="soft">Email is the best way to reach me. You can also hear more of my work on SoundCloud and Bandcamp.</p>
+      <div class="links">
+        <a href="mailto:bergerdevbusiness@gmail.com"><span><b>Email</b><small>bergerdevbusiness@gmail.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="https://soundcloud.com/bergerdev" target="_blank" rel="noopener"><span><b>SoundCloud</b><small>soundcloud.com/bergerdev</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://bergerdev.bandcamp.com/" target="_blank" rel="noopener"><span><b>Bandcamp</b><small>bergerdev.bandcamp.com</small></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <!-- CONTACT FORM: it opens the visitor's email app addressed to the email in data-email -->
+    <form id="cform" data-email="bergerdevbusiness@gmail.com" novalidate>
+      <div class="row2">
+        <label for="f-name">Your name<input id="f-name" autocomplete="name"></label>
+        <label for="f-studio">Game or studio<input id="f-studio"></label>
+      </div>
+      <div class="row2">
+        <label for="f-type">What you need
+          <select id="f-type"><option>A single track</option><option>A few tracks</option><option>A full soundtrack</option><option>Not sure yet</option></select>
+        </label>
+        <label for="f-when">Timeline<input id="f-when" placeholder="e.g. by March"></label>
+      </div>
+      <label for="f-msg">About your project<textarea id="f-msg" placeholder="Genre, mood, where the music plays, reference tracks…"></textarea></label>
+      <div class="fbtns">
+        <button class="btn b-deep" type="submit">Write the email</button>
+        <button class="btn b-line" type="button" id="copyBtn">Copy message</button>
+      </div>
+      <p class="fmsg" id="fmsg" role="status">This opens your email app with the message filled in, addressed to bergerdevbusiness@gmail.com.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#cdeef3;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px)}
+footer b{font:600 18px "Cinzel",Georgia,serif;color:var(--gold)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.pbar.show{transform:none;visibility:visible}
+.pbar .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px max(5vw,16px)}
+.pbar button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer}
+.pbar button.main{background:var(--gold);color:var(--deep)}
+.pbar .t{font:600 19px "Cormorant Garamond",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .prog{height:4px;background:rgba(143,236,242,.25);border-radius:2px;margin-top:4px}
+.pbar .prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px}
+.pbar .tm{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+body.playing{padding-bottom:72px}
+.vol{display:flex;align-items:center;gap:6px}
+.pbar .vol button{display:grid;place-items:center}
+.vol input{-webkit-appearance:none;appearance:none;width:110px;height:28px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
+.vol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--v,80%),rgba(143,236,242,.25) var(--v,80%))}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;border:0;background:var(--gold)}
+.vol input::-moz-range-track{height:4px;border-radius:2px;background:rgba(143,236,242,.25)}
+.vol input::-moz-range-progress{height:4px;border-radius:2px;background:var(--gold)}
+.vol input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:var(--gold)}
+@media(max-width:520px){.pbar .tm,.vol input{display:none}}
+</style>
+<footer>
+  <div class="wrap">
+    <!-- EDIT: footer line -->
+    <span><b>Berger</b> · A.J. Ellenberger · Game dev &amp; composer · Peoria, Illinois</span>
+    <nav><a href="#music">Music</a><a href="#freelance">Freelance</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<div class="pbar" id="pbar" aria-label="Now playing">
+  <div class="wrap">
+    <button type="button" id="pPrev" aria-label="Previous track">⏮</button>
+    <button type="button" class="main" id="pToggle" aria-label="Pause">❚❚</button>
+    <div><div class="t" id="pTitle"></div><div class="prog"><i id="pProg"></i></div></div>
+    <span class="tm" id="pTime">0:00</span>
+    <!-- VOLUME: mute button and slider (the slider hides on phones, which use their own volume buttons) -->
+    <div class="vol"><button type="button" id="pMute" aria-label="Mute" aria-pressed="false"></button><input type="range" id="pVol" min="0" max="100" value="80" aria-label="Volume"></div>
+  </div>
+</div>
+
+<!-- WAVEFORMS: generated from the audio files. No need to edit. A track missing here
+     still works; its waveform is drawn automatically once the site is online. -->
+<script type="application/json" id="waves">
+{"an-adventure-awaits":{"dur":108.9,"peaks":[0.46,0.6,0.46,0.64,0.56,0.55,0.47,0.51,0.62,0.66,0.45,0.73,0.58,0.55,0.34,0.71,0.68,0.81,0.52,0.69,0.61,0.63,0.59,0.64,0.62,0.77,0.76,0.49,0.66,0.65,0.55,0.48,0.67,0.76,0.64,0.51,0.43,0.45,0.38,0.41,0.45,0.45,0.53,0.58,0.45,0.5,0.46,0.53,0.27,0.49,0.62,0.83,0.7,0.46,0.73,0.55,0.67,0.6,0.59,0.71,0.71,0.58,0.71,0.7,0.65,0.56,0.74,0.73,0.9,0.75,0.7,0.75,0.74,0.83,0.76,0.71,1.0,0.92,0.69,0.76,0.84,0.71,0.69,0.8,0.86,0.89,0.72,0.57,0.75,0.67,0.71,0.63,0.68,0.9,0.96,0.68,0.73,0.76,0.81,0.64,0.66,0.87,0.87,0.45,0.45,0.61,0.4,0.55,0.71,0.45,0.26,0.33,0.38,0.48,0.76,0.35,0.09,0.05,0.02,0.0]},
+"beneath-the-waves":{"dur":131.7,"peaks":[0.23,0.27,0.25,0.33,0.29,0.31,0.34,0.38,0.39,0.36,0.28,0.3,0.33,0.37,0.39,0.37,0.37,0.53,0.49,0.51,0.48,0.54,0.58,0.42,0.68,0.61,0.54,0.83,0.77,0.9,0.56,0.57,0.51,0.83,0.67,0.51,0.52,0.73,0.75,0.56,0.57,0.86,0.62,0.64,0.55,0.55,0.4,0.44,0.72,0.54,0.48,0.41,0.47,0.49,0.68,0.78,0.56,0.58,0.61,0.7,0.77,0.69,0.63,0.85,1.0,0.81,0.58,0.76,0.64,0.76,0.65,0.37,0.51,0.75,0.65,0.61,0.68,0.62,0.57,0.77,0.77,0.54,0.69,0.85,0.86,0.67,0.8,0.64,0.84,0.75,0.78,0.85,0.67,0.63,0.71,0.84,0.87,0.73,0.79,0.75,0.64,0.77,0.51,0.4,0.38,0.37,0.45,0.46,0.37,0.35,0.41,0.32,0.31,0.28,0.24,0.19,0.15,0.1,0.03,0.0]},
+"chasing-daydreams":{"dur":184.0,"peaks":[0.62,0.66,0.81,0.66,0.78,0.86,0.78,0.85,0.84,0.73,0.75,0.68,0.85,0.85,0.86,0.81,0.87,0.91,0.87,0.86,0.82,0.83,0.89,0.91,0.97,0.94,0.87,0.94,0.99,0.94,0.94,1.0,0.86,0.96,0.8,0.62,0.63,0.65,0.57,0.56,0.81,0.78,0.85,0.77,0.79,0.77,0.73,0.73,0.72,0.77,0.79,1.0,0.98,0.95,0.84,0.64,0.78,0.73,0.72,0.7,0.63,0.66,0.75,0.74,0.72,0.83,0.84,0.92,0.89,0.25,0.69,0.79,0.75,0.81,0.85,0.75,0.89,0.9,0.83,0.88,0.92,0.9,0.84,0.83,0.84,0.81,0.82,0.84,0.84,0.79,0.76,0.8,0.74,0.66,0.55,0.63,0.66,0.76,0.74,0.78,0.73,0.8,0.83,0.73,0.7,0.63,0.31,0.41,0.39,0.44,0.47,0.46,0.35,0.35,0.34,0.38,0.2,0.34,0.2,0.03]},
+"echoes-in-the-caverns":{"dur":108.0,"peaks":[0.7,0.65,0.6,0.51,0.54,0.59,0.66,0.64,0.56,0.49,0.59,0.55,0.72,0.54,0.62,0.52,0.58,0.53,0.54,0.52,0.7,0.75,0.56,0.68,0.62,0.64,0.81,0.79,0.71,0.56,0.58,0.57,0.68,0.71,0.74,0.88,0.68,0.79,0.71,0.79,0.82,0.81,0.83,0.63,0.69,0.58,0.73,0.67,0.74,0.81,0.85,0.89,0.8,0.88,0.78,0.77,0.88,1.0,0.53,0.49,0.5,0.36,0.68,0.58,0.58,0.4,0.4,0.6,0.56,0.69,0.72,0.96,0.83,0.68,0.81,0.56,0.73,0.61,0.95,0.7,0.66,0.7,0.64,0.54,0.31,0.17,0.16,0.31,0.36,0.33,0.47,0.38,0.56,0.42,0.44,0.24,0.59,0.39,0.36,0.5,0.54,0.61,0.67,0.58,0.6,0.52,0.61,0.59,0.65,0.37,0.62,0.53,0.42,0.61,0.62,0.59,0.14,0.04,0.02,0.0]},
+"high-alert":{"dur":157.5,"peaks":[0.58,0.62,0.71,0.55,0.69,0.74,0.75,0.62,0.6,0.79,0.66,0.75,0.55,0.7,0.66,0.6,0.68,0.64,0.7,0.75,0.78,0.77,0.73,0.8,0.72,0.77,0.71,0.72,0.71,0.77,0.69,0.72,0.69,0.61,0.69,0.53,0.66,0.59,0.58,0.63,0.53,0.79,0.65,0.66,0.74,0.54,0.83,0.72,0.89,0.97,1.0,0.56,0.43,0.36,0.4,0.75,0.43,0.44,0.63,0.72,0.6,0.75,0.52,0.66,0.79,0.65,0.71,0.58,0.71,0.74,0.76,0.62,0.61,0.7,0.62,0.66,0.7,0.65,0.73,0.75,0.79,0.73,0.77,0.72,0.75,0.68,0.71,0.71,0.69,0.75,0.69,0.73,0.62,0.73,0.53,0.61,0.67,0.55,0.61,0.61,0.57,0.83,0.57,0.78,0.83,0.61,0.78,0.71,0.77,0.69,0.46,0.27,0.3,0.24,0.42,0.38,0.39,0.34,0.58,0.27]},
+"on-borrowed-time":{"dur":170.8,"peaks":[0.01,0.05,0.03,0.18,0.13,0.11,0.26,0.18,0.15,0.14,0.19,0.14,0.14,0.19,0.2,0.16,0.75,0.59,0.38,0.57,0.51,0.56,0.55,0.48,0.38,0.54,0.7,0.72,0.63,0.59,0.57,0.59,0.76,0.67,0.68,0.57,0.6,0.7,0.56,0.17,0.06,0.32,0.18,0.32,0.35,0.47,0.44,0.39,0.48,0.53,0.44,0.52,0.79,0.64,0.71,0.63,0.68,0.75,0.78,0.67,0.66,0.62,0.66,0.6,0.54,0.18,0.06,0.08,0.08,0.07,0.09,0.08,0.08,0.08,0.06,0.07,0.06,0.07,0.47,0.76,0.68,0.84,0.68,0.84,0.99,0.83,0.84,0.74,0.74,0.9,0.88,0.88,0.83,0.9,0.79,1.0,0.99,0.99,0.99,0.9,0.91,0.98,1.0,0.61,0.41,0.46,0.13,0.25,0.4,0.49,0.52,0.51,0.51,0.46,0.48,0.65,0.55,0.49,0.31,0.01]},
+"shop-theme":{"dur":99.9,"peaks":[0.21,0.25,0.34,0.33,0.39,0.48,0.38,0.42,0.45,0.64,0.61,0.66,0.57,0.79,0.72,0.7,0.72,0.6,0.68,0.63,0.67,0.58,0.87,0.71,0.82,0.78,0.79,0.47,0.35,0.16,0.35,0.6,0.57,0.68,0.66,0.59,0.74,0.82,0.64,0.71,0.75,0.58,0.76,0.59,0.74,0.64,0.82,0.76,0.63,0.56,0.13,0.03,0.01,0.36,0.51,0.55,0.64,0.71,0.71,0.77,0.72,0.75,0.79,0.6,0.68,0.58,0.69,0.89,0.7,0.65,0.6,0.59,0.72,0.58,0.63,0.62,0.65,0.51,0.45,0.77,0.61,0.7,0.65,0.74,0.77,0.73,0.76,0.76,1.0,0.6,0.33,0.48,0.32,0.54,0.25,0.53,0.24,0.43,0.29,0.06,0.02,0.01,0.22,0.24,0.27,0.24,0.26,0.31,0.31,0.26,0.26,0.36,0.37,0.32,0.23,0.24,0.17,0.12,0.07,0.02]}}
+</script>
+
+<script>
+{
+const waves=JSON.parse(document.getElementById('waves').textContent);
+const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const bars=pk=>pk.map(v=>'<i style="height:'+Math.max(6,Math.round(v*100))+'%"></i>').join('');
+const flat=Array(120).fill(.35);
+const T=[];
+
+/* turn each <article class="trk"> into a player row */
+document.querySelectorAll('article.trk').forEach(a=>{
+  const id=a.dataset.id,file=a.dataset.file||null,title=a.querySelector('h3')?.textContent.trim()||id;
+  const w=waves[id]||{};const t={id,file,title,dur:w.dur||0,peaks:w.peaks||null,el:a};T.push(t);
+  const body=document.createElement('div');while(a.firstChild)body.appendChild(a.firstChild);
+  const btn=document.createElement('button');btn.type='button';btn.className='play';btn.dataset.id=id;btn.textContent='▶';btn.setAttribute('aria-label','Play '+title);
+  let lead=btn;
+  if(!file)btn.disabled=true;
+  else if(a.dataset.cover){lead=document.createElement('div');lead.className='cv';const im=document.createElement('img');im.src=a.dataset.cover;im.alt='';lead.append(im,btn)}
+  const wv=document.createElement('div');
+  if(file){wv.className='wave';wv.dataset.id=id;wv.tabIndex=0;wv.setAttribute('role','slider');wv.setAttribute('aria-label','Seek '+title);wv.setAttribute('aria-valuemin','0');wv.setAttribute('aria-valuemax','100');wv.setAttribute('aria-valuenow','0');wv.innerHTML='<div class="bars">'+bars(t.peaks||flat)+'</div><div class="bars fill">'+bars(t.peaks||flat)+'</div>'}
+  else{wv.className='wave empty';wv.textContent='New version on the way'}
+  body.appendChild(wv);
+  const tm=document.createElement('span');tm.className='time';tm.textContent=file&&t.dur?fmt(t.dur):'';
+  a.id='t-'+id;a.append(lead,body,tm);
+  if(file&&!t.peaks){
+    const m=new Audio();m.preload='metadata';m.src=file;m.addEventListener('loadedmetadata',()=>{t.dur=m.duration;tm.textContent=fmt(m.duration)});
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC)fetch(file).then(r=>r.arrayBuffer()).then(b=>new AC().decodeAudioData(b)).then(buf=>{
+      const d=buf.getChannelData(0),n=120,step=Math.floor(d.length/n),pk=[];
+      for(let i=0;i<n;i++){let s=0;for(let j=0;j<step;j+=8){const v=d[i*step+j];s+=v*v}pk.push(Math.sqrt(s/(step/8)))}
+      const mx=Math.max(...pk)||1;t.peaks=pk.map(v=>v/mx);wv.querySelectorAll('.bars').forEach(b=>b.innerHTML=bars(t.peaks));
+    }).catch(()=>{});
+  }
+});
+
+/* player */
+const audio=new Audio();audio.preload='none';
+const playable=T.filter(t=>t.file);
+const hero=document.getElementById('heroPlay'),heroId=hero.dataset.track,heroLabel=hero.textContent.replace('▶','').trim();
+let cur=null;
+const pbar=document.getElementById('pbar'),pTitle=document.getElementById('pTitle'),pProg=document.getElementById('pProg'),pTime=document.getElementById('pTime'),pToggle=document.getElementById('pToggle');
+const setIcons=()=>{
+  document.querySelectorAll('.play[data-id]').forEach(b=>{const on=cur&&b.dataset.id===cur.id&&!audio.paused;b.textContent=on?'❚❚':'▶'});
+  T.forEach(t=>t.el.classList.toggle('on',!!cur&&t===cur));
+  pToggle.textContent=audio.paused?'▶':'❚❚';pToggle.setAttribute('aria-label',audio.paused?'Play':'Pause');
+  hero.textContent=(cur&&cur.id===heroId&&!audio.paused?'❚❚ ':'▶ ')+heroLabel;
+};
+const play=(id,at)=>{
+  const t=T.find(x=>x.id===id);if(!t||!t.file)return;
+  if(cur!==t){cur=t;audio.src=t.file;pTitle.textContent=t.title}
+  if(at!=null){const seek=()=>{audio.currentTime=at*(audio.duration||t.dur||0)};audio.readyState>0?seek():audio.addEventListener('loadedmetadata',seek,{once:true})}
+  audio.play().catch(()=>{});pbar.classList.add('show');document.body.classList.add('playing');setIcons();
+};
+const toggle=id=>{if(cur&&cur.id===id){audio.paused?audio.play().catch(()=>{}):audio.pause()}else play(id)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.play[data-id]');if(b&&!b.disabled){toggle(b.dataset.id);return}
+  const w=e.target.closest('.wave[data-id]');if(w){const r=w.getBoundingClientRect();play(w.dataset.id,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))}
+});
+document.addEventListener('keydown',e=>{
+  const w=e.target.closest&&e.target.closest('.wave[data-id]');if(!w)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(!cur||cur.id!==w.dataset.id){play(w.dataset.id);return}audio.currentTime=Math.max(0,audio.currentTime+(e.key==='ArrowRight'?5:-5))}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(w.dataset.id)}
+});
+hero.addEventListener('click',()=>toggle(heroId));
+pToggle.addEventListener('click',()=>{if(cur)toggle(cur.id)});
+document.getElementById('pPrev').addEventListener('click',()=>{if(!cur)return;if(audio.currentTime>3){audio.currentTime=0;return}const i=playable.indexOf(cur);play(playable[(i-1+playable.length)%playable.length].id)});
+/* volume + mute (remembers the visitor's setting) */
+const pMute=document.getElementById('pMute'),pVol=document.getElementById('pVol');
+let vol=80,lastVol=80;
+try{const s=localStorage.getItem('berger-volume');if(s!==null&&!isNaN(+s))vol=Math.min(100,Math.max(0,+s))}catch(e){}
+if(vol>0)lastVol=vol;
+const spk='<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>';
+const icon=(m,v)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+spk+(m?'<path d="m16 9 6 6M22 9l-6 6"/>':'<path d="M15.5 8.5a5 5 0 0 1 0 7"/>'+(v>=50?'<path d="M18.5 5.5a9 9 0 0 1 0 13"/>':''))+'</svg>';
+const applyVol=()=>{
+  audio.volume=vol/100;const m=audio.muted||vol===0;
+  pVol.value=m?0:vol;pVol.style.setProperty('--v',(m?0:vol)+'%');
+  pMute.innerHTML=icon(m,vol);pMute.setAttribute('aria-label',m?'Unmute':'Mute');pMute.setAttribute('aria-pressed',String(m));
+  try{localStorage.setItem('berger-volume',String(vol))}catch(e){}
+};
+pVol.addEventListener('input',()=>{vol=+pVol.value;if(vol>0){lastVol=vol;audio.muted=false}applyVol()});
+pMute.addEventListener('click',()=>{if(vol===0||audio.muted){if(vol===0)vol=lastVol||80;audio.muted=false}else audio.muted=true;applyVol()});
+applyVol();
+audio.addEventListener('play',setIcons);audio.addEventListener('pause',setIcons);
+audio.addEventListener('ended',()=>{const i=playable.indexOf(cur);if(i<playable.length-1)play(playable[i+1].id);else setIcons()});
+audio.addEventListener('timeupdate',()=>{
+  if(!cur)return;const d=audio.duration||cur.dur||1,f=audio.currentTime/d;
+  pProg.style.width=(f*100)+'%';pTime.textContent=fmt(audio.currentTime)+' / '+fmt(d);
+  document.querySelectorAll('.wave[data-id]').forEach(w=>{const on=w.dataset.id===cur.id;w.querySelector('.fill').style.clipPath='inset(0 '+(on?(100-f*100).toFixed(2):100)+'% 0 0)';if(on)w.setAttribute('aria-valuenow',Math.round(f*100))});
+});
+
+/* contact form */
+const f=document.getElementById('cform'),fmsg=document.getElementById('fmsg'),email=f.dataset.email;
+const v=id=>document.getElementById(id).value.trim();
+const compose=()=>({subj:'Music commission: '+(v('f-studio')||v('f-name')||'new project'),
+  body:'Hi A.J.,\n\n'+v('f-msg')+'\n\nWhat I need: '+v('f-type')+(v('f-when')?'\nTimeline: '+v('f-when'):'')+'\n\n'+v('f-name')+(v('f-studio')?'\n'+v('f-studio'):'')});
+const check=()=>{if(!v('f-name')||!v('f-msg')){fmsg.textContent='Please add your name and a few words about your project.';document.getElementById(v('f-name')?'f-msg':'f-name').focus();return false}return true};
+f.addEventListener('submit',e=>{
+  e.preventDefault();if(!check())return;const m=compose();
+  const a=document.createElement('a');a.href='mailto:'+email+'?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  fmsg.textContent='Your email app should open with the message ready to send. If it doesn’t, use Copy message and email '+email+'.';
+});
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  if(!check())return;const m=compose();
+  navigator.clipboard.writeText('To: '+email+'\nSubject: '+m.subj+'\n\n'+m.body).then(()=>{fmsg.textContent='Copied. Paste it into an email to '+email+'.'},()=>{fmsg.textContent='Couldn’t copy here. Email '+email+' directly.'});
+});
+}
+</script>
+</body>
+</html>
