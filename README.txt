@@ -96,9 +96,9 @@ Link previews
 -------------
 When someone pastes your link into Discord, Twitter/X, iMessage or Slack, it shows
 img/share-card.jpg with a title and description. Search index.html for
-"LINK PREVIEWS". The two URLs there assume the site lives at
-https://bergerdev.github.io/ . If you use a different address or a custom
-domain, change both URLs to match, or the preview image won't show.
+"LINK PREVIEWS". The URLs there point to
+https://ajellenberger.com/ . If the address ever changes, update them (and the
+"canonical" link just below) to match, or the preview image won't show.
 Previews only work once the site is online.
 
 
