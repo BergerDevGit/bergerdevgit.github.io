@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- EDIT: the browser tab title and the description search engines show -->
-<title>Berger Game Music</title>
+<title>Berger Freelance Composer</title>
 <meta name="description" content="A.J. Ellenberger (Berger), game developer and composer. Listen to the Project Runefist soundtrack and commission music for your game.">
 <!-- LINK PREVIEWS (Discord, Twitter/X, iMessage, Slack...): if your web address changes
      (e.g. a custom domain), update the two URLs below to match. -->
@@ -40,7 +40,29 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-hei
 a{color:inherit}img{max-width:100%;display:block}
 .band{padding-block:clamp(40px,5.5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.wash{background:var(--bg) var(--wash) center/cover no-repeat}
+.wash{background:var(--bg)}
+/* PARALLAX: watercolor sections get two moving layers (wash behind, speckles in front).
+   --mx/--my run from -1 to 1 and follow the mouse or phone tilt. Raise the px numbers for stronger motion. */
+.wash,.deepband,.price{position:relative;isolation:isolate;overflow:hidden}
+.wash::before,.deepband::before,.price::before{content:"";position:absolute;inset:-24px;z-index:-2;background:var(--wash) center/cover no-repeat;transform:translate3d(calc(var(--mx,0)*-8px),calc(var(--my,0)*-6px),0);pointer-events:none}
+.deepband::before,.price::before{background-image:url(img/wash-deep.jpg)}
+.wash::after,.deepband::after,.price::after{content:"";position:absolute;inset:-48px;z-index:-1;background:url(img/speckles.png) 0 0/520px repeat;opacity:.75;transform:translate3d(calc(var(--mx,0)*-24px),calc(var(--my,0)*-18px),0);pointer-events:none}
+.deepband::after,.price::after{opacity:.35}
+/* SHIMMER: on every watercolor section, three sets of speckles at different depths fade in and out
+   as the mouse moves or the phone tilts. --glint sets how bright they get (light sections .4, teal ones .22). */
+.wash::after,.deepband::after,.price::after{display:none}
+.glints{--glint:.4}
+.deepband .glints,.price .glints{--glint:.22}
+.glints{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.glints i{position:absolute;inset:-48px;background:0 0/520px repeat;opacity:.22}
+.glints i:nth-child(1){background-image:url(img/glint-a.png);transform:translate3d(calc(var(--mx,0)*-16px),calc(var(--my,0)*-12px),0)}
+.glints i:nth-child(2){background-image:url(img/glint-b.png);transform:translate3d(calc(var(--mx,0)*-24px),calc(var(--my,0)*-18px),0)}
+.glints i:nth-child(3){background-image:url(img/glint-c.png);transform:translate3d(calc(var(--mx,0)*-32px),calc(var(--my,0)*-24px),0)}
+@supports (opacity:sin(1rad)){
+.glints i:nth-child(1){opacity:calc(.05 + var(--glint)*(.5 + .5*sin(var(--mx,0)*4.1rad + var(--my,0)*2.3rad)))}
+.glints i:nth-child(2){opacity:calc(.05 + var(--glint)*(.5 + .5*sin(var(--mx,0)*-3.2rad + var(--my,0)*4.4rad + 2.1rad)))}
+.glints i:nth-child(3){opacity:calc(.05 + var(--glint)*(.5 + .5*sin(var(--mx,0)*2.7rad + var(--my,0)*-3.6rad + 4.2rad)))}
+}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font:600 16px "Source Serif 4",Georgia,serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.wave:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -56,8 +78,13 @@ a{color:inherit}img{max-width:100%;display:block}
 .nav nav{display:flex;gap:2px;flex-wrap:wrap}
 .nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
 .nav nav a:hover{background:rgba(255,255,255,.12)}
-.banner{background:#8fecf2}
-.banner img{width:100%;height:clamp(240px,52vw,660px);object-fit:cover;object-position:50% 50%}
+.banner{--bh:clamp(240px,52vw,660px);position:relative;height:var(--bh);overflow:hidden;background:#8fecf2}
+.stage{position:absolute;left:50%;top:50%;width:max(100%,calc(var(--bh)*16/9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.stage img{position:absolute;max-width:none;pointer-events:none;user-select:none}
+/* PARALLAX (banner): each layer's px number is how far it drifts; bigger = feels closer */
+.stage .l-bg{inset:-3%;width:106%;height:106%;object-fit:cover;transform:translate3d(calc(var(--mx,0)*-4px),calc(var(--my,0)*-3px),0)}
+.stage .l-slime{left:21.52%;top:38.75%;width:18.83%;transform:translate3d(calc(var(--mx,0)*-26px),calc(var(--my,0)*-18px),0)}
+.stage .l-text{left:42.27%;top:43.33%;width:34.3%;transform:translate3d(calc(var(--mx,0)*-17px),calc(var(--my,0)*-12px),0)}
 </style>
 <header class="nav">
   <div class="wrap">
@@ -68,8 +95,15 @@ a{color:inherit}img{max-width:100%;display:block}
   </div>
 </header>
 
-<!-- BANNER: to change it, replace img/berger-banner.jpg with a new image of the same name -->
-<div class="banner" id="top"><img src="img/berger-banner.jpg" alt="Berger, game dev and composer"></div>
+<!-- BANNER: three layers from the banner art (background, slime, BERGER text), lined up as on the
+     original 2560x1440 canvas. To swap one, replace its file in img/ with a new one of the same name. -->
+<div class="banner" id="top" role="img" aria-label="Berger, game dev and composer">
+  <div class="stage">
+    <img class="l-bg" src="img/banner-bg.jpg" alt="">
+    <img class="l-slime" src="img/banner-slime.png" alt="">
+    <img class="l-text" src="img/banner-text.png" alt="">
+  </div>
+</div>
 
 <style>
 .intro .wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -88,6 +122,7 @@ a{color:inherit}img{max-width:100%;display:block}
 @media(max-width:700px){.intro .wrap{grid-template-columns:minmax(0,1fr)}.portrait{width:min(220px,60vw)}}
 </style>
 <section class="band intro wash">
+  <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <!-- PHOTO: save your photo as img/portrait.jpg and it appears here automatically -->
     <div class="portrait"><img src="img/portrait.jpg" alt="A.J. Ellenberger" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'AJ'}))"></div>
@@ -129,7 +164,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .wave.empty{display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft);font-size:15px;cursor:default}
 .time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;white-space:nowrap;align-self:start;padding-top:6px}
 @media(max-width:600px){.trk{grid-template-columns:auto minmax(0,1fr);padding:12px}.time{display:none}}
-.deepband{background:var(--deep) url(img/wash-deep.jpg) center/cover no-repeat;color:#fff}
+.deepband{background:var(--deep);color:#fff}
 .deepband h2{background:linear-gradient(180deg,#fff 45%,var(--gold) 75%,#f6e3a6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .deepband .sec-head p,.deepband .note,.deepband .time{color:#cdeef3}
 .deepband .trk{background:rgba(8,40,50,.45);border-color:rgba(143,236,242,.25)}
@@ -140,6 +175,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .deepband .trk.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 </style>
 <section class="band deepband" id="music">
+  <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <!-- EDIT: showcase heading and intro -->
     <div class="sec-head">
@@ -207,7 +243,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .card h3{font-size:28px;margin-bottom:8px}
 .card p{margin:0;color:var(--soft)}
 .rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:16px}
-.price{background:var(--deep) url(img/wash-deep.jpg) center/cover;color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.price{background:var(--deep);color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center}
 .price .from{color:#cdeef3}
 .price .amt{font:600 clamp(36px,5vw,56px)/1.05 "Cinzel",Georgia,serif;color:var(--gold);margin:6px 0 10px}
 .price p{margin:0;color:#e3f6f9}
@@ -222,6 +258,7 @@ a{color:inherit}img{max-width:100%;display:block}
 @media(max-width:600px){.brief ul{columns:1}}
 </style>
 <section class="band wash" id="freelance">
+  <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <!-- EDIT: freelance heading, services, price, process and checklist -->
     <div class="sec-head">
@@ -235,6 +272,7 @@ a{color:inherit}img{max-width:100%;display:block}
     </div>
     <div class="rate">
       <div class="price">
+        <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="from">Starting at</div>
         <!-- EDIT: your starting price, e.g. $50 per minute -->
         <div class="amt">$50 per minute.</div>
@@ -459,6 +497,29 @@ audio.addEventListener('timeupdate',()=>{
   pProg.style.width=(f*100)+'%';pTime.textContent=fmt(audio.currentTime)+' / '+fmt(d);
   document.querySelectorAll('.wave[data-id]').forEach(w=>{const on=w.dataset.id===cur.id;w.querySelector('.fill').style.clipPath='inset(0 '+(on?(100-f*100).toFixed(2):100)+'% 0 0)';if(on)w.setAttribute('aria-valuenow',Math.round(f*100))});
 });
+
+/* parallax: mouse on desktop, tilt on phones (iPhone asks permission on the first tap) */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const root=document.documentElement,cl=v=>Math.max(-1,Math.min(1,v));
+  let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const tick=()=>{cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;root.style.setProperty('--mx',cx.toFixed(3));root.style.setProperty('--my',cy.toFixed(3));
+    raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0};
+  const aim=(x,y)=>{tx=cl(x);ty=cl(y);if(!raf)raf=requestAnimationFrame(tick)};
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)},{passive:true});
+  document.addEventListener('mouseleave',()=>aim(0,0));
+  let base=null;
+  const onTilt=e=>{if(e.beta==null||e.gamma==null)return;
+    if(base===null)base=e.beta;base+=(e.beta-base)*.01; /* slowly re-centres on however the phone is held */
+    aim(e.gamma/22,(e.beta-base)/22)};
+  const DOE=window.DeviceOrientationEvent;
+  if(DOE)addEventListener('deviceorientation',onTilt); /* Android and others: works right away */
+  if(DOE&&typeof DOE.requestPermission==='function'){ /* iPhone/iPad: needs a tap first */
+    let asked=false;
+    const ask=()=>{if(asked)return;asked=true;removeEventListener('touchend',ask);removeEventListener('click',ask);
+      DOE.requestPermission().then(s=>{if(s==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})};
+    addEventListener('touchend',ask,{passive:true});addEventListener('click',ask);
+  }
+}
 
 /* contact form */
 const f=document.getElementById('cform'),fmsg=document.getElementById('fmsg'),email=f.dataset.email;
